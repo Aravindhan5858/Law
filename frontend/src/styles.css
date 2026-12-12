@@ -6125,7 +6125,7 @@ button.btn:disabled {
 /* Ensure all text is readable */
 .cl-internal-1ol2c9j,
 .cl-internal-b3fm6y,
-.cl-internal-* {
+[class*="cl-internal"] {
   color: rgba(255, 255, 255, 0.7) !important;
 }
 
