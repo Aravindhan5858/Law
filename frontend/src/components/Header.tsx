@@ -61,7 +61,7 @@ export default function Header() {
               className="brand-logo"
               style={{ 
                 filter: theme === 'dark' 
-                  ? 'drop-shadow(0 2px 8px rgba(255, 215, 0, 0.4))' 
+                  ? 'drop-shadow(0 2px 8px rgba(220, 38, 38, 0.45))' 
                   : 'drop-shadow(0 2px 8px rgba(37, 99, 235, 0.3)) brightness(0.95)'
               }} 
             />

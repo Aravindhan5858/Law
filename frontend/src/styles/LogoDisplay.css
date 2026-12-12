@@ -59,14 +59,14 @@
 }
 
 .logo-missing-text {
-  color: #d4af37;
+  color: #dc2626;
   font-size: 0.9rem;
   text-align: center;
   font-family: monospace;
-  background: rgba(212, 175, 55, 0.1);
+  background: rgba(220, 38, 38, 0.1);
   padding: 0.5rem 1rem;
   border-radius: 8px;
-  border: 1px dashed #d4af37;
+  border: 1px dashed #dc2626;
 }
 
 /* Modal Overlay */
@@ -102,9 +102,9 @@
 .modal-image {
   width: 65%;
   max-width: 650px;
-  border: 3px solid #ffd700;
+  border: 3px solid #2563eb;
   border-radius: 12px;
-  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5), 0 0 30px rgba(255, 215, 0, 0.3);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5), 0 0 30px rgba(37, 99, 235, 0.3);
   background: #0a0e1a;
   padding: 2rem;
 }
@@ -116,10 +116,10 @@
   right: -15px;
   width: 45px;
   height: 45px;
-  background: linear-gradient(135deg, #ffd700, #ffed4e);
+  background: linear-gradient(135deg, #dc2626, #ef4444);
   border: 2px solid #0a0e1a;
   border-radius: 50%;
-  color: #0a0e1a;
+  color: #ffffff;
   font-size: 28px;
   font-weight: bold;
   cursor: pointer;
@@ -127,7 +127,7 @@
   justify-content: center;
   align-items: center;
   transition: all 0.3s ease;
-  box-shadow: 0 4px 15px rgba(255, 215, 0, 0.5);
+  box-shadow: 0 4px 15px rgba(220, 38, 38, 0.5);
   z-index: 1001;
   line-height: 1;
   padding: 0;
@@ -135,9 +135,9 @@
 
 .modal-close:hover {
   transform: rotate(90deg) scale(1.1);
-  background: linear-gradient(135deg, #ffed4e, #ffd700);
-  box-shadow: 0 6px 25px rgba(255, 215, 0, 0.7);
-  border-color: #d4af37;
+  background: linear-gradient(135deg, #ef4444, #dc2626);
+  box-shadow: 0 6px 25px rgba(220, 38, 38, 0.7);
+  border-color: #2563eb;
 }
 
 .modal-close:active {

@@ -56,11 +56,11 @@ export default function LogoDisplay() {
             fill="none"
             xmlns="http://www.w3.org/2000/svg"
           >
-            <circle cx="100" cy="100" r="95" stroke="#d4af37" strokeWidth="3" fill="#1a1a1a" />
-            <text x="100" y="90" textAnchor="middle" fill="#d4af37" fontSize="20" fontWeight="bold">
+            <circle cx="100" cy="100" r="95" stroke="#2563eb" strokeWidth="3" fill="#111827" />
+            <text x="100" y="90" textAnchor="middle" fill="#ffffff" fontSize="20" fontWeight="bold">
               Legal Case
             </text>
-            <text x="100" y="115" textAnchor="middle" fill="#d4af37" fontSize="20" fontWeight="bold">
+            <text x="100" y="115" textAnchor="middle" fill="#ef4444" fontSize="20" fontWeight="bold">
               Advisor
             </text>
             <text x="100" y="145" textAnchor="middle" fill="#999" fontSize="12">
