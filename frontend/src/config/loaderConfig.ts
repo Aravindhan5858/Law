@@ -23,7 +23,7 @@ export const loaderConfig = {
    * Delay before auto-redirect (in milliseconds)
    * Only applies if autoRedirect is true
    */
-  autoDelay: 1500,
+  autoDelay: 400,
 
   /**
    * Target path to navigate to after loader

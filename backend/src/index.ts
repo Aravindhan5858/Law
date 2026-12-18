@@ -1,10 +1,8 @@
-import dotenv from 'dotenv';
+import 'dotenv/config';
 import app from './app';
 import mongoose from 'mongoose';
 import { createServer } from 'http';
 import { initializeRealtime } from './services/realtimeService';
-
-dotenv.config();
 
 const port = process.env.PORT || 4000;
 
