@@ -4245,6 +4245,32 @@ button.btn:disabled {
 
 .dashboard-home {
   position: relative;
+  isolation: isolate;
+}
+
+.dashboard-home::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 18% 16%, color-mix(in srgb, var(--accent) 12%, transparent), transparent 58%),
+    radial-gradient(ellipse at 84% 38%, color-mix(in srgb, var(--success) 9%, transparent), transparent 62%),
+    radial-gradient(ellipse at 46% 92%, color-mix(in srgb, var(--accent) 7%, transparent), transparent 55%);
+  background-size: 140% 140%;
+  background-position: 0% 0%, 100% 20%, 50% 100%;
+  animation: home-background-drift 24s ease-in-out infinite alternate;
+}
+
+@keyframes home-background-drift {
+  from {
+    background-position: 0% 0%, 100% 20%, 50% 100%;
+  }
+
+  to {
+    background-position: 8% 12%, 88% 40%, 42% 88%;
+  }
 }
 
 .dashboard-home::before {
@@ -4351,6 +4377,10 @@ button.btn:disabled {
   .brand-logo {
     animation: none;
     transition: filter 0.3s ease;
+  }
+
+  .dashboard-home::after {
+    animation: none;
   }
 
   .header::before,
