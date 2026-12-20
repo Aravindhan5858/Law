@@ -21,6 +21,24 @@ function buildFallbackAnswer(message: string, results: any[]): string {
   return `Here are the closest matches in the legal index:\n\n${matches.join('\n\n')}\n\nThis is general information, not legal advice. Share more details if you want a narrower explanation or next steps.`;
 }
 
+function getGreetingResponse(message: string): string | null {
+  const normalized = message.toLowerCase().replace(/[!?.]/g, '').trim();
+  const greetings = new Set([
+    'hi',
+    'hello',
+    'hey',
+    'hi there',
+    'hello there',
+    'good morning',
+    'good afternoon',
+    'good evening',
+  ]);
+
+  if (!greetings.has(normalized)) return null;
+
+  return 'Hello! I can help you understand an Indian legal issue, identify relevant laws, or explain possible next steps. Tell me what happened, who was involved, and what result or information you need.';
+}
+
 function getKeywordMatches(message: string): any[] {
   const normalized = message.toLowerCase();
   const keywordSections: Array<{ terms: string[]; section: string }> = [
@@ -56,6 +74,11 @@ router.post('/', async (req: Request, res: Response) => {
   const cleanMessage = message.trim().slice(0, 2000);
 
   try {
+    const greeting = getGreetingResponse(cleanMessage);
+    if (greeting) {
+      return res.json({ answer: greeting, sources: [], fallback: true });
+    }
+
     const keywordResults = getKeywordMatches(cleanMessage);
     const semanticResults = vectorSearchService.search(cleanMessage, 3);
     const results = [...keywordResults, ...semanticResults].filter((result, index, all) =>
