@@ -10,6 +10,7 @@ import assaultAssistantRouter from './routes/assaultAssistant';
 import complaintsRouter from './routes/complaints';
 import { initializeSearchEngine } from './services/searchInitializer';
 import adminContactRouter from './routes/adminContact';
+import aiChatRouter from './routes/aiChat';
 
 const app = express();
 
@@ -39,5 +40,6 @@ app.use('/api/legal-analysis', legalAnalysisRouter);
 app.use('/api/assault-assistant', assaultAssistantRouter);
 app.use('/api/complaints', complaintsRouter);
 app.use('/api', complaintsRouter);
+app.use('/api/ai-chat', aiChatRouter);
 
 export default app;

@@ -16,6 +16,7 @@ import ContactPage from './pages/ContactPage';
 import Home from './pages/Home';
 import AssaultCaseAssistant from './pages/AssaultCaseAssistant';
 import ContactMessagesPage from './pages/ContactMessagesPage';
+import AiChatBot from './components/AiChatBot';
 
 export default function App() {
   return (
@@ -137,6 +138,7 @@ export default function App() {
             {/* Catch all - redirect to landing */}
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
+          <AiChatBot />
         </BrowserRouter>
       </ThemeProvider>
     </LoaderProvider>
