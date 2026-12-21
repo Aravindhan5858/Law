@@ -127,7 +127,7 @@ export default function Header() {
           </SignedOut>
           <SignedIn>
             <div className="top-login-actions signed-in-actions">
-              <Link to="/admin/contact-messages" className="top-login-btn admin-login-btn">
+              <Link to="/admin-login" className="top-login-btn admin-login-btn">
                 <span>Admin</span>
               </Link>
               <div className="user-button-wrapper">

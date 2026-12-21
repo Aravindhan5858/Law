@@ -30,7 +30,7 @@ const LoginPage: React.FC = () => {
           <Link to="/login" className="auth-role-btn active" aria-current="page">
             <span>User Login</span>
           </Link>
-          <Link to="/admin/contact-messages" className="auth-role-btn">
+          <Link to="/admin-login" className="auth-role-btn">
             <span>Admin Login</span>
           </Link>
         </nav>
