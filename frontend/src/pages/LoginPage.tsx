@@ -1,5 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
+import { Link } from 'react-router-dom';
 import { SignIn } from '@clerk/clerk-react';
 
 const LoginPage: React.FC = () => {
@@ -25,6 +26,14 @@ const LoginPage: React.FC = () => {
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6, ease: "easeOut" }}
       >
+        <nav className="auth-role-switch" aria-label="Choose login type">
+          <Link to="/login" className="auth-role-btn active" aria-current="page">
+            <span>User Login</span>
+          </Link>
+          <Link to="/admin/contact-messages" className="auth-role-btn">
+            <span>Admin Login</span>
+          </Link>
+        </nav>
         <div className="login-header">
           <h1 className="login-title">Sign in to Home</h1>
           <div className="title-underline"></div>

@@ -6510,6 +6510,105 @@ textarea.input-text:focus {
   }
 }
 
+.top-login-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.top-login-btn {
+  min-height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.55rem 0.8rem;
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  text-decoration: none;
+  font-size: 0.82rem;
+  font-weight: 800;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.top-login-btn:hover {
+  transform: translateY(-2px);
+}
+
+.user-login-btn {
+  color: #fff;
+  border-color: transparent;
+  background: linear-gradient(135deg, #6366f1, #8b5cf6);
+  box-shadow: 0 8px 20px rgba(99, 102, 241, 0.22);
+}
+
+.admin-login-btn {
+  color: #be123c;
+  border-color: rgba(244, 63, 94, 0.22);
+  background: linear-gradient(135deg, rgba(244, 63, 94, 0.10), rgba(251, 146, 60, 0.10));
+}
+
+[data-theme="dark"] .admin-login-btn {
+  color: #fda4af;
+}
+
+.signed-in-actions {
+  gap: 0.65rem;
+}
+
+.auth-role-switch {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+  margin: -1.25rem 0 1.5rem;
+  padding: 0.35rem;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.06);
+  position: relative;
+  z-index: 2;
+}
+
+.auth-role-btn {
+  min-height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9px;
+  color: rgba(255, 255, 255, 0.72);
+  text-decoration: none;
+  font-size: 0.82rem;
+  font-weight: 800;
+  transition: all 0.2s ease;
+}
+
+.auth-role-btn.active {
+  color: #fff;
+  background: linear-gradient(135deg, #6366f1, #a855f7);
+  box-shadow: 0 8px 18px rgba(99, 102, 241, 0.24);
+}
+
+.auth-role-btn:not(.active):hover {
+  color: #fff;
+  background: rgba(244, 63, 94, 0.12);
+}
+
+@media (max-width: 768px) {
+  .top-login-btn {
+    width: 40px;
+    min-width: 40px;
+    padding: 0.55rem;
+  }
+
+  .top-login-btn span {
+    display: none;
+  }
+
+  .auth-role-switch {
+    margin-top: -0.75rem;
+  }
+}
+
 .dot,
 .dot-1 {
   background: rgba(37, 99, 235, 0.75) !important;

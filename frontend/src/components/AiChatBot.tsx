@@ -34,7 +34,7 @@ export default function AiChatBot() {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
   }, [messages, open, loading]);
 
-  if (['/', '/login', '/signup'].includes(location.pathname)) {
+  if (['/', '/auth', '/login', '/signup', '/admin-login'].includes(location.pathname)) {
     return null;
   }
 

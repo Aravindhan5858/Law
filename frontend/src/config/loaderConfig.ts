@@ -28,7 +28,7 @@ export const loaderConfig = {
   /**
    * Target path to navigate to after loader
    */
-  targetPath: '/home',
+  targetPath: '/auth',
 
   /**
    * Logo source path

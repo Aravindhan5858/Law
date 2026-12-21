@@ -17,6 +17,8 @@ import Home from './pages/Home';
 import AssaultCaseAssistant from './pages/AssaultCaseAssistant';
 import ContactMessagesPage from './pages/ContactMessagesPage';
 import AiChatBot from './components/AiChatBot';
+import AccountChoicePage from './pages/AccountChoicePage';
+import AdminLoginPage from './pages/AdminLoginPage';
 
 export default function App() {
   return (
@@ -31,8 +33,10 @@ export default function App() {
           <Routes>
             {/* Public routes */}
             <Route path="/" element={<LandingPage />} />
+            <Route path="/auth" element={<AccountChoicePage />} />
             <Route path="/login" element={<LoginPage />} />
             <Route path="/signup" element={<SignUpPage />} />
+            <Route path="/admin-login" element={<AdminLoginPage />} />
             
             {/* Protected routes */}
             <Route
@@ -126,12 +130,10 @@ export default function App() {
             <Route
               path="/admin/contact-messages"
               element={
-                <ProtectedRoute>
-                  <>
-                    <Header />
-                    <ContactMessagesPage />
-                  </>
-                </ProtectedRoute>
+                <>
+                  <Header />
+                  <ContactMessagesPage />
+                </>
               }
             />
             
