@@ -71,8 +71,8 @@
 }
 
 .loader-continue-btn {
-  position: absolute;
-  bottom: 15%;
+  position: relative;
+  margin-top: 2rem;
   padding: 1rem 2.5rem;
   background: linear-gradient(135deg, #6366f1, #ec4899);
   color: #ffffff;
@@ -84,6 +84,7 @@
   box-shadow: 0 8px 28px rgba(99, 102, 241, 0.42);
   transition: all 0.3s ease;
   z-index: 10;
+  pointer-events: auto;
   outline: none;
 }
 
@@ -149,7 +150,7 @@
   }
 
   .loader-continue-btn {
-    bottom: 18%;
+    margin-top: 1.5rem;
     padding: 0.9rem 2rem;
     font-size: 1rem;
   }
@@ -170,7 +171,7 @@
   }
 
   .loader-continue-btn {
-    bottom: 20%;
+    margin-top: 1.25rem;
     padding: 0.8rem 1.8rem;
     font-size: 0.95rem;
   }
