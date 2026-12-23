@@ -7107,3 +7107,680 @@ textarea.input-text:focus {
     height: 54px;
   }
 }
+
+/* ============================================================
+   Premium black-and-gold visual system
+   Existing structure, routes, components, and interactions remain unchanged.
+   ============================================================ */
+
+:root {
+  --gold: #d4af37;
+  --gold-light: #f2d675;
+  --gold-dark: #9d7a20;
+  --navy: #090d14;
+  --navy-light: #111827;
+  --ink: #05070a;
+  --bg: #080a0e;
+  --surface: #10141c;
+  --muted: #a09b8e;
+  --accent: #d4af37;
+  --accent-hover: #e8c85d;
+  --danger: #b94a4a;
+  --success: #c6a84b;
+  --text-primary: #f7f4eb;
+  --text-secondary: #bbb6aa;
+  --border-color: rgba(212, 175, 55, 0.20);
+  --shadow-sm: 0 8px 20px rgba(0, 0, 0, 0.24);
+  --shadow-md: 0 18px 44px rgba(0, 0, 0, 0.34);
+  --shadow-lg: 0 28px 70px rgba(0, 0, 0, 0.48);
+}
+
+html,
+body,
+#root {
+  min-width: 320px;
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+body,
+[data-theme="dark"] body,
+[data-theme="ocean"] body,
+[data-theme="sepia"] body {
+  font-family: "Avenir Next", "Segoe UI", sans-serif;
+  color: var(--text-primary);
+  background:
+    radial-gradient(circle at 15% 12%, rgba(212, 175, 55, 0.065), transparent 27rem),
+    radial-gradient(circle at 85% 82%, rgba(212, 175, 55, 0.035), transparent 30rem),
+    linear-gradient(145deg, #05070a 0%, #0b1018 62%, #090a0d 100%);
+  background-attachment: fixed;
+}
+
+h1,
+h2,
+h3,
+h4,
+.login-title,
+.account-choice-header h1,
+.dashboard-home .dashboard-header h1,
+.page-header h1,
+.brand-name {
+  font-family: Georgia, "Times New Roman", serif;
+  color: #f5f0df;
+}
+
+::selection {
+  background: rgba(212, 175, 55, 0.28);
+  color: #fff;
+}
+
+.header {
+  background: rgba(7, 9, 13, 0.94) !important;
+  border-bottom: 1px solid rgba(212, 175, 55, 0.22) !important;
+  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.38) !important;
+  backdrop-filter: blur(18px) saturate(140%);
+}
+
+.header::before {
+  height: 1px !important;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent) !important;
+  opacity: 0.9 !important;
+  transform: scaleX(1) !important;
+  animation: none !important;
+}
+
+.brand-name {
+  color: #f7f3e8;
+}
+
+.brand-name span {
+  color: var(--gold) !important;
+  background: none !important;
+  -webkit-text-fill-color: currentColor !important;
+}
+
+.brand-logo {
+  filter: drop-shadow(0 5px 14px rgba(212, 175, 55, 0.28)) !important;
+}
+
+.nav-link,
+.mobile-nav-link {
+  color: #aaa699 !important;
+  border-left-color: transparent !important;
+}
+
+.nav-link:hover,
+.mobile-nav-link:hover {
+  color: var(--gold-light) !important;
+  background: rgba(212, 175, 55, 0.08) !important;
+}
+
+.nav-link.active,
+.mobile-nav-link.active {
+  color: var(--gold-light) !important;
+  background: linear-gradient(135deg, rgba(212, 175, 55, 0.14), rgba(212, 175, 55, 0.04)) !important;
+  border-left-color: var(--gold) !important;
+}
+
+.nav-link.active::after {
+  background: linear-gradient(90deg, var(--gold-dark), var(--gold-light)) !important;
+}
+
+.theme-toggle,
+.top-login-btn,
+.mobile-menu-toggle,
+.notification-button {
+  color: #d9d2bf !important;
+  border-color: rgba(212, 175, 55, 0.22) !important;
+  background: rgba(212, 175, 55, 0.055) !important;
+}
+
+.top-login-btn:hover,
+.theme-toggle:hover,
+.mobile-menu-toggle:hover {
+  color: var(--gold-light) !important;
+  border-color: rgba(212, 175, 55, 0.48) !important;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28);
+}
+
+.user-login-btn,
+.modern-submit-btn,
+.btn-primary,
+.ai-chat-form button {
+  color: #090a0c !important;
+  border: 1px solid var(--gold) !important;
+  background: linear-gradient(135deg, #f2d675 0%, #c6a43a 55%, #9d7a20 100%) !important;
+  box-shadow: 0 10px 26px rgba(212, 175, 55, 0.17) !important;
+}
+
+.user-login-btn:hover,
+.modern-submit-btn:hover,
+.btn-primary:hover:not(:disabled),
+.ai-chat-form button:hover {
+  color: #08090b !important;
+  background: linear-gradient(135deg, #f7df86 0%, #d4af37 62%, #b58d28 100%) !important;
+  box-shadow: 0 14px 34px rgba(212, 175, 55, 0.24) !important;
+}
+
+.admin-login-btn {
+  color: var(--gold-light) !important;
+  border-color: rgba(212, 175, 55, 0.26) !important;
+  background: linear-gradient(135deg, rgba(212, 175, 55, 0.10), rgba(212, 175, 55, 0.03)) !important;
+}
+
+.dashboard,
+.page-container,
+.laws-container,
+.assault-container {
+  background: transparent;
+}
+
+.dashboard-home {
+  min-height: calc(100vh - 86px);
+  background: transparent;
+}
+
+.dashboard-home::after {
+  background:
+    radial-gradient(ellipse at 14% 12%, rgba(212, 175, 55, 0.09), transparent 34rem),
+    radial-gradient(ellipse at 88% 82%, rgba(212, 175, 55, 0.055), transparent 32rem);
+  animation: none;
+}
+
+.dashboard-home .dashboard-header,
+.dashboard-intro,
+.how-it-works,
+.search-card,
+.laws-container,
+.info-card,
+.contact-form,
+.analysis-card,
+.structured-section,
+.law-result-card,
+.assault-card,
+.result-section,
+.no-result-card,
+.no-match-card,
+.disclaimer-card,
+.outcome-card,
+.classification-badge,
+.mini-card {
+  border: 1px solid rgba(212, 175, 55, 0.18) !important;
+  background:
+    linear-gradient(145deg, rgba(212, 175, 55, 0.035), transparent 48%),
+    rgba(13, 17, 24, 0.94) !important;
+  box-shadow: var(--shadow-md) !important;
+  backdrop-filter: blur(16px);
+}
+
+.dashboard-home .dashboard-header {
+  border-radius: 10px !important;
+  padding: 2.25rem 2.5rem !important;
+  background:
+    linear-gradient(115deg, rgba(212, 175, 55, 0.075), transparent 42%),
+    rgba(11, 14, 20, 0.96) !important;
+}
+
+.dashboard-home .dashboard-header::after {
+  border: 1px solid rgba(212, 175, 55, 0.10);
+  box-shadow: 0 0 0 28px rgba(212, 175, 55, 0.018);
+}
+
+.dashboard-home .dashboard-header h1,
+[data-theme="dark"] .dashboard-home .dashboard-header h1 {
+  color: #f7f2df;
+  background: none;
+  -webkit-text-fill-color: currentColor;
+}
+
+.dashboard-kicker,
+.intro-label,
+.section-eyebrow,
+.dashboard-home .dashboard-header p,
+.dashboard-home .dashboard-card p,
+.intro-meta,
+.section-content,
+.law-act-name,
+.search-query,
+.law-section p,
+.form-label {
+  color: var(--text-secondary) !important;
+}
+
+.system-status,
+.status-badge.ready {
+  color: #dfc86f !important;
+  border: 1px solid rgba(212, 175, 55, 0.26) !important;
+  background: rgba(212, 175, 55, 0.08) !important;
+}
+
+.status-dot {
+  background: var(--gold) !important;
+  box-shadow: 0 0 12px rgba(212, 175, 55, 0.75);
+}
+
+.dashboard-home .dashboard-card {
+  min-height: 300px;
+  border: 1px solid rgba(212, 175, 55, 0.19) !important;
+  border-radius: 8px !important;
+  background:
+    linear-gradient(155deg, rgba(212, 175, 55, 0.055), transparent 46%),
+    rgba(14, 18, 25, 0.96) !important;
+  box-shadow: 0 18px 38px rgba(0, 0, 0, 0.30) !important;
+  transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
+}
+
+.dashboard-home .dashboard-card::before {
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent) !important;
+  transform: scaleX(0.9) !important;
+  opacity: 0.85;
+}
+
+.dashboard-home .dashboard-grid > div:nth-child(n) .dashboard-card::before {
+  background: linear-gradient(90deg, transparent, var(--gold), transparent) !important;
+}
+
+.dashboard-home .dashboard-card:hover {
+  transform: translateY(-8px);
+  border-color: rgba(212, 175, 55, 0.48) !important;
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.46), 0 0 24px rgba(212, 175, 55, 0.06) !important;
+}
+
+.dashboard-home .card-icon,
+.account-choice-icon,
+.card-icon {
+  color: var(--gold-light) !important;
+  border: 1px solid rgba(212, 175, 55, 0.24) !important;
+  background: linear-gradient(145deg, rgba(212, 175, 55, 0.16), rgba(212, 175, 55, 0.04)) !important;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.26);
+}
+
+.card-arrow,
+.account-choice-option b {
+  color: var(--gold) !important;
+}
+
+.how-it-works li {
+  border: 1px solid rgba(212, 175, 55, 0.16) !important;
+  border-left: 3px solid var(--gold) !important;
+  background: rgba(212, 175, 55, 0.035) !important;
+}
+
+.how-it-works li:nth-child(n) {
+  border-left-color: var(--gold) !important;
+}
+
+.dashboard-home .disclaimer,
+.disclaimer-box,
+.disclaimer-card {
+  color: #cbc5b5 !important;
+  border: 1px solid rgba(212, 175, 55, 0.22) !important;
+  background: linear-gradient(135deg, rgba(212, 175, 55, 0.075), rgba(212, 175, 55, 0.025)) !important;
+}
+
+.account-choice-page,
+.modern-auth-page {
+  background:
+    radial-gradient(circle at 18% 18%, rgba(212, 175, 55, 0.12), transparent 24rem),
+    radial-gradient(circle at 82% 78%, rgba(212, 175, 55, 0.055), transparent 28rem),
+    linear-gradient(145deg, #05070a 0%, #0b1018 58%, #08090c 100%) !important;
+}
+
+.account-choice-card,
+.glass-card {
+  border: 1px solid rgba(212, 175, 55, 0.24) !important;
+  background: rgba(11, 14, 20, 0.86) !important;
+  box-shadow: 0 32px 90px rgba(0, 0, 0, 0.58), 0 0 0 1px rgba(212, 175, 55, 0.04) inset !important;
+  backdrop-filter: blur(24px) saturate(130%);
+}
+
+.account-choice-orb {
+  border-color: rgba(212, 175, 55, 0.16) !important;
+  box-shadow: 0 0 0 3rem rgba(212, 175, 55, 0.018) !important;
+}
+
+.account-choice-header > span,
+.login-subtitle,
+.account-choice-header p,
+.admin-login-form label,
+.admin-back-link {
+  color: #aaa695 !important;
+}
+
+.account-choice-option {
+  border: 1px solid rgba(212, 175, 55, 0.16) !important;
+  background:
+    linear-gradient(145deg, rgba(212, 175, 55, 0.055), transparent),
+    rgba(255, 255, 255, 0.025) !important;
+}
+
+.account-choice-option:hover {
+  border-color: rgba(212, 175, 55, 0.42) !important;
+  background: rgba(212, 175, 55, 0.075) !important;
+  box-shadow: 0 18px 38px rgba(0, 0, 0, 0.34);
+}
+
+.account-choice-option .account-choice-icon,
+.create-option .account-choice-icon,
+.admin-option .account-choice-icon {
+  color: var(--gold-light) !important;
+  background: linear-gradient(145deg, rgba(212, 175, 55, 0.18), rgba(212, 175, 55, 0.05)) !important;
+}
+
+.auth-role-switch {
+  border: 1px solid rgba(212, 175, 55, 0.18) !important;
+  background: rgba(212, 175, 55, 0.035) !important;
+}
+
+.auth-role-btn {
+  color: #aaa695 !important;
+}
+
+.auth-role-btn.active {
+  color: #090a0c !important;
+  background: linear-gradient(135deg, #efd979, #b6922d) !important;
+  box-shadow: 0 8px 18px rgba(212, 175, 55, 0.16) !important;
+}
+
+.title-underline {
+  background: linear-gradient(90deg, transparent, var(--gold), transparent) !important;
+}
+
+.gradient-circle,
+.gradient-circle::after {
+  background: radial-gradient(circle, rgba(212, 175, 55, 0.16), rgba(212, 175, 55, 0.04) 45%, transparent 70%) !important;
+}
+
+.dot,
+.dot-1,
+.dot-2,
+.dot-3,
+.dot-4,
+.dot-5,
+.dot-6 {
+  background: rgba(212, 175, 55, 0.72) !important;
+  box-shadow: 0 0 20px rgba(212, 175, 55, 0.50) !important;
+}
+
+.modern-input,
+.form-input,
+.form-textarea,
+.search-input,
+.assault-textarea,
+textarea.input-text,
+.ai-chat-form input {
+  color: #f4f0e4 !important;
+  border: 1px solid rgba(212, 175, 55, 0.20) !important;
+  background: rgba(5, 7, 10, 0.72) !important;
+}
+
+.modern-input::placeholder,
+.form-input::placeholder,
+.form-textarea::placeholder,
+.search-input::placeholder,
+.assault-textarea::placeholder {
+  color: #858174 !important;
+}
+
+.modern-input:focus,
+.form-input:focus,
+.form-textarea:focus,
+.search-input:focus,
+.assault-textarea:focus,
+textarea.input-text:focus,
+.ai-chat-form input:focus {
+  border-color: var(--gold) !important;
+  box-shadow: 0 0 0 4px rgba(212, 175, 55, 0.10) !important;
+  background: rgba(7, 9, 13, 0.92) !important;
+}
+
+.btn-secondary,
+.secondary-btn,
+.primary-btn,
+.copy-btn,
+.language-toggle button,
+.view-toggle button,
+.top-login-btn.admin-login-btn {
+  color: var(--gold-light) !important;
+  border: 1px solid rgba(212, 175, 55, 0.24) !important;
+  background: rgba(212, 175, 55, 0.065) !important;
+}
+
+.btn-secondary:hover,
+.secondary-btn:hover,
+.copy-btn:hover,
+.language-toggle button.active,
+.view-toggle button.active {
+  color: #08090b !important;
+  border-color: var(--gold) !important;
+  background: linear-gradient(135deg, #ead980, #b8922e) !important;
+}
+
+.law-result-card,
+.law-card-header,
+.section-badge,
+.rank-badge,
+.score-badge,
+.section-badge-card,
+.classification-badge,
+.step-num,
+.badge {
+  border-color: rgba(212, 175, 55, 0.24) !important;
+}
+
+.law-card-header,
+.law-result-card {
+  background:
+    linear-gradient(145deg, rgba(212, 175, 55, 0.07), transparent),
+    rgba(12, 16, 23, 0.96) !important;
+}
+
+.law-card-header::before {
+  background: linear-gradient(90deg, transparent, var(--gold), transparent) !important;
+  opacity: 0.65;
+}
+
+.law-result-card:nth-child(n),
+.section-badge-card:nth-child(n) {
+  border-top-color: var(--gold) !important;
+}
+
+.section-heading,
+.law-title,
+.law-act-name,
+.law-card-header h3,
+.law-card-header p,
+.section-title,
+.result-section h3,
+.dashboard-header h1,
+.page-header h1,
+.structured-section h2,
+.structured-section h3 {
+  color: #f2eddc !important;
+}
+
+.rank-badge,
+.section-badge,
+.score-badge,
+.section-badge-card,
+.step-num {
+  color: #ead991 !important;
+  background: rgba(212, 175, 55, 0.09) !important;
+}
+
+.error-banner,
+.admin-login-error {
+  color: #e7bbb4 !important;
+  border: 1px solid rgba(185, 74, 74, 0.32) !important;
+  background: rgba(120, 38, 38, 0.16) !important;
+}
+
+.ai-chat-widget {
+  z-index: 1200;
+}
+
+.ai-chat-launcher,
+.ai-chat-message.user,
+.ai-chat-sources span {
+  border: 1px solid rgba(212, 175, 55, 0.25) !important;
+}
+
+.ai-chat-launcher {
+  color: #090a0c !important;
+  background: linear-gradient(135deg, #efd977, #b69130) !important;
+  box-shadow: 0 14px 34px rgba(212, 175, 55, 0.20) !important;
+}
+
+.ai-chat-panel,
+.ai-chat-header,
+.ai-chat-messages,
+.ai-chat-form {
+  border-color: rgba(212, 175, 55, 0.18) !important;
+  background: #0d1118 !important;
+  color: #e9e4d4;
+}
+
+.ai-chat-header {
+  background: linear-gradient(135deg, rgba(212, 175, 55, 0.09), #0d1118) !important;
+}
+
+.ai-chat-message.assistant {
+  border: 1px solid rgba(212, 175, 55, 0.16) !important;
+  background: #151922 !important;
+}
+
+.ai-chat-message.user {
+  color: #08090b !important;
+  background: linear-gradient(135deg, #ead980, #b8922e) !important;
+}
+
+.ai-chat-sources span {
+  color: #dcc973;
+  background: rgba(212, 175, 55, 0.07) !important;
+}
+
+/* Unified legal search page utilities */
+.unified-search-page,
+.min-h-screen {
+  background:
+    radial-gradient(circle at 18% 12%, rgba(212, 175, 55, 0.07), transparent 28rem),
+    linear-gradient(145deg, #05070a, #0b1018) !important;
+  color: #f4f0e4 !important;
+}
+
+.min-h-screen .text-gray-900,
+.min-h-screen .text-gray-700,
+.min-h-screen h1,
+.min-h-screen h3,
+.min-h-screen h4 {
+  color: #f4f0e4 !important;
+}
+
+.min-h-screen .text-gray-600,
+.min-h-screen .text-gray-500,
+.min-h-screen p {
+  color: #b7b1a1 !important;
+}
+
+.min-h-screen .bg-white,
+.min-h-screen .bg-red-50,
+.min-h-screen .bg-blue-50,
+.min-h-screen [class*="border-gray"] {
+  border-color: rgba(212, 175, 55, 0.18) !important;
+  background: #11151d !important;
+  color: #dcd6c5;
+}
+
+.min-h-screen input,
+.min-h-screen button,
+.min-h-screen [class*="rounded"] {
+  border-color: rgba(212, 175, 55, 0.22) !important;
+}
+
+.min-h-screen input {
+  color: #f4f0e4 !important;
+  background: #080b10 !important;
+}
+
+.min-h-screen input:focus {
+  border-color: var(--gold) !important;
+  box-shadow: 0 0 0 4px rgba(212, 175, 55, 0.10) !important;
+}
+
+.min-h-screen button[class*="from-blue"],
+.min-h-screen button[class*="bg-gradient"] {
+  color: #090a0c !important;
+  background: linear-gradient(135deg, #efd979, #b8922e) !important;
+}
+
+@media (max-width: 1024px) {
+  .dashboard-home .dashboard-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .header-container {
+    gap: 1rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .header {
+    backdrop-filter: blur(14px);
+  }
+
+  .header-container {
+    min-height: 72px;
+  }
+
+  .dashboard-home .dashboard-header,
+  .dashboard-home .dashboard-card,
+  .how-it-works,
+  .search-card,
+  .structured-section,
+  .law-result-card,
+  .assault-card {
+    border-radius: 8px !important;
+  }
+
+  .dashboard-home .dashboard-header {
+    padding: 1.5rem !important;
+  }
+
+  .dashboard-home .dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .dashboard-home .dashboard-card {
+    min-height: 220px;
+  }
+
+  .account-choice-page,
+  .modern-auth-page {
+    padding: 1rem;
+  }
+
+  .account-choice-card,
+  .glass-card {
+    max-width: 100%;
+  }
+
+  .account-choice-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .account-choice-option {
+    min-height: 112px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
