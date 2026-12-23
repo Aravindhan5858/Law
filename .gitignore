@@ -1,3 +1,5 @@
 node_modules
 .env
 *.env.local
+ml_service/model.pkl
+ml_service/vectorizer.pkl
