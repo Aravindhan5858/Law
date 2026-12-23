@@ -17,7 +17,7 @@ export const loaderConfig = {
    * When true: Automatically navigates after `autoDelay` milliseconds
    * When false: User must click Continue button to navigate
    */
-  autoRedirect: true,
+  autoRedirect: false,
 
   /**
    * Delay before auto-redirect (in milliseconds)

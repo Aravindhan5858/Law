@@ -47,7 +47,7 @@ const Loader: React.FC<LoaderProps> = ({
       onNavigate();
     }
     
-    navigate(targetPath);
+    navigate(targetPath, { replace: true });
   }, [navigate, targetPath, cancelRedirect, onNavigate]);
 
   useEffect(() => {
@@ -109,6 +109,7 @@ const Loader: React.FC<LoaderProps> = ({
 
       {showButton && (
         <motion.button
+          type="button"
           className="loader-continue-btn"
           onClick={handleContinueClick}
           initial={{ opacity: 0, y: 20 }}

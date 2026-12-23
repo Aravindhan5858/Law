@@ -9,6 +9,7 @@ const LandingPage: React.FC = () => {
       autoRedirect={loaderConfig.autoRedirect}
       autoDelay={loaderConfig.autoDelay}
       logoSrc={loaderConfig.logoSrc}
+      buttonDelay={loaderConfig.buttonDelay}
     />
   );
 };
