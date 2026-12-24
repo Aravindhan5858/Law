@@ -40,3 +40,15 @@ export async function sendContactNotification(contact: ContactMessageDocument) {
     ].join('\n'),
   });
 }
+
+export async function sendPasswordReset(email: string, token: string) {
+  const frontendOrigin = (process.env.FRONTEND_ORIGIN || 'http://localhost:5173').split(',')[0].trim().replace(/\/$/, '');
+  const resetUrl = `${frontendOrigin}/reset-password?token=${encodeURIComponent(token)}`;
+
+  await getTransporter().sendMail({
+    from: process.env.EMAIL_USER,
+    to: email,
+    subject: 'Reset your Legal Case Advisor password',
+    text: `We received a request to reset your password. This link expires in one hour:\n\n${resetUrl}\n\nIf you did not request this, you can ignore this email.`,
+  });
+}

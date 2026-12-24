@@ -8,10 +8,16 @@ import AuthSession from '../models/AuthSession';
 import PasswordReset from '../models/PasswordReset';
 import User from '../models/User';
 import { sendPasswordReset } from '../services/emailService';
-import { AuthenticatedRequest, authenticateToken } from '../middleware/authMiddleware';
+import {
+  AuthenticatedRequest,
+  authenticateToken,
+  getAuthSecret,
+  resolveSession,
+  sessionTokenFromRequest,
+  SESSION_COOKIE,
+} from '../middleware/authMiddleware';
 
 const router = Router();
-const SESSION_COOKIE = 'law_session';
 const SESSION_DURATION_MS = 12 * 60 * 60 * 1000;
 const REMEMBERED_SESSION_DURATION_MS = 30 * 24 * 60 * 60 * 1000;
 const RESET_DURATION_MS = 60 * 60 * 1000;
@@ -22,12 +28,6 @@ const authLimiter = rateLimit({
   legacyHeaders: false,
   message: { error: 'Too many authentication attempts. Please try again later.' },
 });
-
-function authSecret() {
-  const secret = process.env.AUTH_JWT_SECRET || process.env.ADMIN_JWT_SECRET;
-  if (!secret || secret.length < 32) throw new Error('AUTH_JWT_SECRET must contain at least 32 characters');
-  return secret;
-}
 
 function cookieOptions(maxAge?: number) {
   const production = process.env.NODE_ENV === 'production';
@@ -68,7 +68,7 @@ async function createSession(user: InstanceType<typeof User>, rememberMe: boolea
   const expiresAt = new Date(Date.now() + (rememberMe ? REMEMBERED_SESSION_DURATION_MS : SESSION_DURATION_MS));
   const sessionId = randomUUID();
   await AuthSession.create({ sessionId, userId: user._id, expiresAt });
-  const token = jwt.sign({ sub: user._id.toString(), sid: sessionId }, authSecret(), {
+  const token = jwt.sign({ sub: user._id.toString(), sid: sessionId }, getAuthSecret(), {
     expiresIn: Math.floor((expiresAt.getTime() - Date.now()) / 1000),
     issuer: 'legal-case-advisor',
     audience: 'legal-case-advisor-web',
@@ -112,7 +112,7 @@ router.post('/register', authLimiter, async (req: Request, res: Response) => {
     });
     return res.status(201).json({ success: true, message: 'Account created. Please sign in.' });
   } catch (error) {
-    if (error instanceof mongoose.Error && error.name === 'MongoServerError' && (error as mongoose.mongo.MongoServerError).code === 11000) {
+    if ((error as { code?: number }).code === 11000) {
       return res.status(409).json({ error: 'An account with this email already exists.' });
     }
     console.error('[Registration Error]', error);
@@ -143,14 +143,17 @@ router.post('/user/login', authLimiter, (req, res) => login(req, res, 'user'));
 router.post('/admin/login', authLimiter, (req, res) => login(req, res, 'admin'));
 
 router.post('/logout', async (req: AuthenticatedRequest, res: Response) => {
+  res.clearCookie(SESSION_COOKIE, cookieOptions());
   try {
+    if (mongoose.connection.readyState === 1) {
+      req.auth = await resolveSession(sessionTokenFromRequest(req)) || undefined;
+    }
     if (req.auth?.sessionId) {
       await AuthSession.updateOne(
         { sessionId: req.auth.sessionId, revokedAt: null },
         { $set: { revokedAt: new Date() } },
       );
     }
-    res.clearCookie(SESSION_COOKIE, cookieOptions());
     return res.json({ success: true });
   } catch (error) {
     console.error('[Logout Error]', error);

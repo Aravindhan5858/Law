@@ -1,32 +1,32 @@
 import { Server as HttpServer } from 'http';
 import { Server } from 'socket.io';
-import jwt from 'jsonwebtoken';
 import { ContactMessageDocument } from '../models/ContactMessage';
+import { resolveSession, SESSION_COOKIE } from '../middleware/authMiddleware';
 
 let io: Server | null = null;
 
 export function initializeRealtime(httpServer: HttpServer) {
   io = new Server(httpServer, {
     cors: {
-      origin: process.env.FRONTEND_ORIGIN || true,
+      origin: (process.env.FRONTEND_ORIGIN || 'http://localhost:5173').split(',').map(origin => origin.trim()),
+      credentials: true,
     },
   });
 
-  io.use((socket, next) => {
-    const secret = process.env.ADMIN_JWT_SECRET;
-    const token = socket.handshake.auth?.token;
-    if (!secret || typeof token !== 'string') {
+  io.use(async (socket, next) => {
+    const token = socket.handshake.auth?.token
+      || socket.handshake.headers.cookie?.split(';').map(part => part.trim())
+        .find(part => part.startsWith(`${SESSION_COOKIE}=`))?.slice(SESSION_COOKIE.length + 1);
+    if (typeof token !== 'string') {
       return next(new Error('Admin authentication required'));
     }
 
     try {
-      const payload = jwt.verify(token, secret);
-      if (typeof payload !== 'object' || (payload.role !== 'admin' && payload.isAdmin !== true)) {
-        return next(new Error('Admin access required'));
-      }
+      const auth = await resolveSession(decodeURIComponent(token));
+      if (auth?.user.role !== 'admin') return next(new Error('Admin access required'));
       return next();
     } catch {
-      return next(new Error('Invalid or expired admin token'));
+      return next(new Error('Invalid or expired admin session'));
     }
   });
 

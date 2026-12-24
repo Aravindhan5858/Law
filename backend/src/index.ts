@@ -13,6 +13,7 @@ async function start() {
   } else {
     console.warn('MONGODB_URI is not configured; contact storage is unavailable.');
   }
+  app.set('trust proxy', process.env.NODE_ENV === 'production' ? 1 : false);
 
   const httpServer = createServer(app);
   initializeRealtime(httpServer);

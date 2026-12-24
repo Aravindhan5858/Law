@@ -1,6 +1,7 @@
 import { Router, Request, Response } from 'express';
 import { PrismaClient } from '@prisma/client';
 import { analyzeComplaint, ComplaintMetadata } from '../services/complaintAnalysisService';
+import { AuthenticatedRequest, authenticateToken, authorizeUser } from '../middleware/authMiddleware';
 
 const router = Router();
 const prisma = new PrismaClient();
@@ -49,7 +50,7 @@ function metadataFromBody(body: Record<string, unknown>): ComplaintMetadata {
   };
 }
 
-router.post('/analyze', async (req: Request, res: Response) => {
+router.post('/analyze', authenticateToken, authorizeUser, async (req: AuthenticatedRequest, res: Response) => {
   const complaint = typeof req.body?.complaint === 'string'
     ? req.body.complaint
     : typeof req.body?.text === 'string' ? req.body.text : '';
@@ -68,6 +69,7 @@ router.post('/analyze', async (req: Request, res: Response) => {
         inputText: complaint.trim(),
         resultJson: JSON.stringify({ complaint, metadata: metadataFromBody(req.body), analysis }),
         confidence: analysis.confidence,
+        userId: req.auth!.user.id,
       },
     });
     return res.status(201).json({
@@ -83,7 +85,7 @@ router.post('/analyze', async (req: Request, res: Response) => {
   }
 });
 
-router.post('/follow-up', async (req: Request, res: Response) => {
+router.post('/follow-up', authenticateToken, authorizeUser, async (req: AuthenticatedRequest, res: Response) => {
   const complaint = typeof req.body?.complaint === 'string' ? req.body.complaint : '';
   if (complaint.trim().length < 10) {
     return res.status(400).json({ error: 'Complaint text is required' });
@@ -99,10 +101,24 @@ router.post('/follow-up', async (req: Request, res: Response) => {
   }
 });
 
-router.get('/analysis/:id', async (req: Request, res: Response) => {
+router.get('/history', authenticateToken, authorizeUser, async (req: AuthenticatedRequest, res: Response) => {
+  try {
+    const submissions = await prisma.submission.findMany({
+      where: { userId: req.auth!.user.id },
+      orderBy: { createdAt: 'desc' },
+      select: { id: true, inputText: true, confidence: true, createdAt: true },
+    });
+    return res.json({ success: true, submissions });
+  } catch (error) {
+    console.error('[Complaint History Error]', error);
+    return res.status(500).json({ error: 'Unable to retrieve complaint history.' });
+  }
+});
+
+router.get('/analysis/:id', authenticateToken, authorizeUser, async (req: AuthenticatedRequest, res: Response) => {
   const id = Number(req.params.id);
   if (!Number.isInteger(id)) return res.status(400).json({ error: 'Analysis id must be a number' });
-  const submission = await prisma.submission.findUnique({ where: { id } });
+  const submission = await prisma.submission.findFirst({ where: { id, userId: req.auth!.user.id } });
   if (!submission) return res.status(404).json({ error: 'Analysis not found' });
   const stored = JSON.parse(submission.resultJson) as { analysis: ReturnType<typeof analyzeComplaint> };
   return res.json({
@@ -114,10 +130,10 @@ router.get('/analysis/:id', async (req: Request, res: Response) => {
   });
 });
 
-router.get('/:id/analysis', async (req: Request, res: Response) => {
+router.get('/:id/analysis', authenticateToken, authorizeUser, async (req: AuthenticatedRequest, res: Response) => {
   const id = Number(req.params.id);
   if (!Number.isInteger(id)) return res.status(400).json({ error: 'Analysis id must be a number' });
-  const submission = await prisma.submission.findUnique({ where: { id } });
+  const submission = await prisma.submission.findFirst({ where: { id, userId: req.auth!.user.id } });
   if (!submission) return res.status(404).json({ error: 'Analysis not found' });
   const stored = JSON.parse(submission.resultJson) as { analysis: ReturnType<typeof analyzeComplaint> };
   return res.json({
