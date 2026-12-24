@@ -16,7 +16,6 @@ interface ContactMessage {
 }
 
 export default function ContactMessagesPage() {
-  const [token, setToken] = useState(() => sessionStorage.getItem('adminToken') || '');
   const [messages, setMessages] = useState<ContactMessage[]>([]);
   const [search, setSearch] = useState('');
   const [status, setStatus] = useState('');
@@ -24,21 +23,17 @@ export default function ContactMessagesPage() {
   const [error, setError] = useState('');
   const [newCount, setNewCount] = useState(0);
 
-  const headers = useMemo(() => ({ Authorization: `Bearer ${token}` }), [token]);
-  const updateToken = (nextToken: string) => {
-    setToken(nextToken);
-    sessionStorage.setItem('adminToken', nextToken);
-    window.dispatchEvent(new Event('admin-token-updated'));
-  };
+  const requestConfig = useMemo(() => ({
+    withCredentials: true,
+    headers: { 'X-Requested-With': 'XMLHttpRequest' },
+  }), []);
 
   async function loadMessages() {
-    if (!token) return;
     try {
-      const response = await axios.get(`${API_BASE_URL}/admin/contact-messages`, { headers, params: { search, status } });
+      const response = await axios.get(`${API_BASE_URL}/admin/contact-messages`, { ...requestConfig, params: { search, status } });
       setMessages(response.data.messages);
       setNewCount(response.data.newCount);
       setError('');
-      window.dispatchEvent(new Event('admin-token-updated'));
     } catch (requestError) {
       setError(axios.isAxiosError(requestError) ? requestError.response?.data?.error || 'Unable to load messages.' : 'Unable to load messages.');
     }
@@ -46,20 +41,19 @@ export default function ContactMessagesPage() {
 
   useEffect(() => {
     void loadMessages();
-    if (!token) return undefined;
     const interval = window.setInterval(() => void loadMessages(), 30000);
     return () => window.clearInterval(interval);
-  }, [token, search, status]);
+  }, [search, status]);
 
   async function updateStatus(messageId: string, nextStatus: Status) {
-    await axios.patch(`${API_BASE_URL}/admin/contact-messages/${messageId}/status`, { status: nextStatus }, { headers });
+    await axios.patch(`${API_BASE_URL}/admin/contact-messages/${messageId}/status`, { status: nextStatus }, requestConfig);
     await loadMessages();
     if (selected?.messageId === messageId) setSelected(current => current ? { ...current, status: nextStatus } : current);
   }
 
   async function remove(messageId: string) {
     if (!window.confirm('Delete this contact message permanently?')) return;
-    await axios.delete(`${API_BASE_URL}/admin/contact-messages/${messageId}`, { headers });
+    await axios.delete(`${API_BASE_URL}/admin/contact-messages/${messageId}`, requestConfig);
     setSelected(null);
     await loadMessages();
   }
@@ -71,8 +65,6 @@ export default function ContactMessagesPage() {
         <p>Review and manage messages submitted by users.</p>
       </div>
       <section className="contact-form" style={{ maxWidth: '1100px', margin: '2rem auto' }}>
-        <label htmlFor="admin-token">Admin JWT token</label>
-        <input id="admin-token" className="form-input" type="password" value={token} onChange={event => updateToken(event.target.value)} placeholder="Paste an admin bearer token" />
         <div style={{ display: 'flex', gap: '1rem', margin: '1rem 0', flexWrap: 'wrap' }}>
           <input className="form-input" value={search} onChange={event => setSearch(event.target.value)} placeholder="Search name, email or subject" />
           <select className="form-input" value={status} onChange={event => setStatus(event.target.value)}>

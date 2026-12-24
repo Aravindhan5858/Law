@@ -3,6 +3,7 @@ import axios from 'axios';
 import { io, Socket } from 'socket.io-client';
 import { useNavigate } from 'react-router-dom';
 import { API_BASE_URL, SOCKET_URL } from '../config/api';
+import { useAuth } from '../context/AuthContext';
 
 interface NotificationMessage {
   messageId: string;
@@ -14,31 +15,18 @@ interface NotificationMessage {
   status?: string;
 }
 
-function headers(token: string) {
-  return { Authorization: `Bearer ${token}` };
-}
-
 export default function NotificationBell() {
   const navigate = useNavigate();
-  const [token, setToken] = useState(() => sessionStorage.getItem('adminToken') || '');
+  const { user } = useAuth();
   const [messages, setMessages] = useState<NotificationMessage[]>([]);
   const [unreadCount, setUnreadCount] = useState(0);
   const [isOpen, setIsOpen] = useState(false);
   const [error, setError] = useState('');
   const socketRef = useRef<Socket | null>(null);
+  const requestConfig = { withCredentials: true, headers: { 'X-Requested-With': 'XMLHttpRequest' } };
 
   useEffect(() => {
-    const updateToken = () => setToken(sessionStorage.getItem('adminToken') || '');
-    window.addEventListener('admin-token-updated', updateToken);
-    window.addEventListener('storage', updateToken);
-    return () => {
-      window.removeEventListener('admin-token-updated', updateToken);
-      window.removeEventListener('storage', updateToken);
-    };
-  }, []);
-
-  useEffect(() => {
-    if (!token) {
+    if (user?.role !== 'admin') {
       setMessages([]);
       setUnreadCount(0);
       socketRef.current?.disconnect();
@@ -49,7 +37,7 @@ export default function NotificationBell() {
     let active = true;
     const refreshUnreadCount = async () => {
       try {
-        const response = await axios.get(`${API_BASE_URL}/admin/contact-messages/unread-count`, { headers: headers(token) });
+        const response = await axios.get(`${API_BASE_URL}/admin/contact-messages/unread-count`, requestConfig);
         if (active) setUnreadCount(response.data.unreadCount);
       } catch {
         if (active) setError('Unable to refresh notification count.');
@@ -58,8 +46,8 @@ export default function NotificationBell() {
     const loadNotifications = async () => {
       try {
         const [countResponse, recentResponse] = await Promise.all([
-          axios.get(`${API_BASE_URL}/admin/contact-messages/unread-count`, { headers: headers(token) }),
-          axios.get(`${API_BASE_URL}/admin/contact-messages/recent?limit=10`, { headers: headers(token) }),
+          axios.get(`${API_BASE_URL}/admin/contact-messages/unread-count`, requestConfig),
+          axios.get(`${API_BASE_URL}/admin/contact-messages/recent?limit=10`, requestConfig),
         ]);
         if (!active) return;
         setUnreadCount(countResponse.data.unreadCount);
@@ -72,7 +60,7 @@ export default function NotificationBell() {
     };
 
     void loadNotifications();
-    const socket = io(SOCKET_URL, { auth: { token } });
+    const socket = io(SOCKET_URL, { withCredentials: true });
     socketRef.current = socket;
     socket.on('connect_error', () => {
       if (active) setError('Live notifications are unavailable.');
@@ -94,12 +82,12 @@ export default function NotificationBell() {
       socket.disconnect();
       socketRef.current = null;
     };
-  }, [token]);
+  }, [user?.role]);
 
   async function markAsRead(message: NotificationMessage) {
     if (!message.isRead) {
       try {
-        await axios.patch(`${API_BASE_URL}/admin/contact-messages/${message.messageId}/read`, {}, { headers: headers(token) });
+        await axios.patch(`${API_BASE_URL}/admin/contact-messages/${message.messageId}/read`, {}, requestConfig);
         setMessages(current => current.map(item => item.messageId === message.messageId ? { ...item, isRead: true, status: 'Read' } : item));
         setUnreadCount(current => Math.max(0, current - 1));
       } catch (requestError) {
@@ -111,7 +99,7 @@ export default function NotificationBell() {
     navigate('/admin/contact-messages');
   }
 
-  if (!token) return null;
+  if (user?.role !== 'admin') return null;
 
   return (
     <div className="notification-bell">
