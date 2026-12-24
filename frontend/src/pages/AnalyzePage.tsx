@@ -158,7 +158,7 @@ export default function AnalyzePage() {
         location: location || undefined,
         category: category || undefined,
         evidenceNames,
-      });
+      }, { withCredentials: true, headers: { 'X-Requested-With': 'XMLHttpRequest' } });
       
       if (response.data && response.data.analysis) {
         setAnalysis(response.data.analysis);
@@ -191,7 +191,7 @@ export default function AnalyzePage() {
         location: location || undefined,
         category: category || undefined,
         evidenceNames,
-      });
+      }, { withCredentials: true, headers: { 'X-Requested-With': 'XMLHttpRequest' } });
       if (!response.data?.analysis) {
         throw new Error('The analysis response was empty.');
       }

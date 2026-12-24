@@ -1,12 +1,36 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { useUser } from '@clerk/clerk-react';
+import { useEffect, useState } from 'react';
+import axios from 'axios';
+import { API_BASE_URL } from '../config/api';
+import { useAuth } from '../context/AuthContext';
+
+interface SubmissionSummary {
+  id: number;
+  inputText: string;
+  confidence: number;
+  createdAt: string;
+}
 
 export default function Home() {
-  const { user } = useUser();
-  
-  const userName = user?.fullName || user?.firstName || user?.emailAddresses[0]?.emailAddress?.split('@')[0] || 'User';
+  const { user } = useAuth();
+  const [history, setHistory] = useState<SubmissionSummary[]>([]);
+  const [historyError, setHistoryError] = useState('');
+  const userName = user?.fullName || 'User';
+
+  useEffect(() => {
+    axios.get(`${API_BASE_URL}/complaints/history`, {
+      withCredentials: true,
+      headers: { 'X-Requested-With': 'XMLHttpRequest' },
+    })
+      .then(response => setHistory(response.data.submissions as SubmissionSummary[]))
+      .catch(error => {
+        setHistoryError(axios.isAxiosError(error)
+          ? error.response?.data?.error || 'Unable to load your case history.'
+          : 'Unable to load your case history.');
+      });
+  }, []);
 
   const containerVariants = {
     hidden: { opacity: 0 },
@@ -41,6 +65,24 @@ export default function Home() {
           <span>Search system online</span>
         </div>
       </motion.div>
+
+      <section className="case-history-panel">
+        <div className="case-history-heading">
+          <div><span className="section-eyebrow">YOUR PRIVATE RECORDS</span><h2>Recent case history</h2></div>
+          <Link to="/analyze">Analyze a case</Link>
+        </div>
+        {historyError && <p role="alert" className="case-history-error">{historyError}</p>}
+        {!historyError && history.length === 0 ? <p>No case analyses yet. Your saved analyses will appear here.</p> : history.length > 0 && (
+          <div className="case-history-list">
+            {history.slice(0, 10).map(item => (
+              <Link className="case-history-item" to={`/result?analysisId=${item.id}`} key={item.id}>
+                <span>{item.inputText}</span>
+                <time dateTime={item.createdAt}>{new Date(item.createdAt).toLocaleDateString()}</time>
+              </Link>
+            ))}
+          </div>
+        )}
+      </section>
 
       <motion.div
         className="dashboard-intro"

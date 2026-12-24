@@ -1,6 +1,9 @@
 import React from 'react';
-import { useLocation, useNavigate } from 'react-router-dom';
+import axios from 'axios';
+import { useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import { motion } from 'framer-motion';
+import { useEffect, useState } from 'react';
+import { API_BASE_URL } from '../config/api';
 
 type Section = {
   act: string;
@@ -82,16 +85,32 @@ function SectionCard({ section }: { section: Section }) {
 export default function ResultPage() {
   const location = useLocation();
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
   const state = location.state as { result?: Analysis; originalComplaint?: string } | null;
-  const result = state?.result;
+  const analysisId = searchParams.get('analysisId');
+  const [fetchedResult, setFetchedResult] = useState<Analysis | null>(null);
+  const [fetchError, setFetchError] = useState('');
+
+  useEffect(() => {
+    if (!analysisId || state?.result) return;
+    axios.get(`${API_BASE_URL}/complaints/analysis/${encodeURIComponent(analysisId)}`, {
+      withCredentials: true,
+      headers: { 'X-Requested-With': 'XMLHttpRequest' },
+    })
+      .then(response => setFetchedResult(response.data.analysis as Analysis))
+      .catch(error => setFetchError(axios.isAxiosError(error)
+        ? error.response?.data?.error || 'Unable to load this analysis.'
+        : 'Unable to load this analysis.'));
+  }, [analysisId, state?.result]);
+  const result = state?.result || fetchedResult;
 
   if (!result) {
     return (
       <div className="page-container">
         <div className="content-wrapper">
           <div className="no-result-card">
-            <h2>No Analysis Available</h2>
-            <p>Analyze a complaint first to see the complete solution.</p>
+            <h2>{fetchError ? 'Analysis unavailable' : 'No Analysis Available'}</h2>
+            <p>{fetchError || 'Analyze a complaint first to see the complete solution.'}</p>
             <button className="primary-btn" onClick={() => navigate('/analyze')}>Go to Analyze</button>
           </div>
         </div>

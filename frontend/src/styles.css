@@ -4399,6 +4399,151 @@ button.btn:disabled {
   }
 }
 
+.auth-form-card {
+  width: min(100%, 470px);
+  padding: 2.5rem;
+  color: #f4f0e4;
+}
+
+.auth-form-card .login-header {
+  margin-bottom: 1.5rem;
+}
+
+.auth-form-card .login-title {
+  color: #f2eddc;
+}
+
+.auth-login-options,
+.auth-checkbox-label {
+  display: flex;
+  align-items: center;
+}
+
+.auth-login-options {
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 0.35rem 0 0.65rem;
+  color: #c7c0ae;
+  font-size: 0.9rem;
+}
+
+.auth-login-options a,
+.auth-form-footer a,
+.case-history-heading > a {
+  color: var(--gold-light, #ead991);
+  text-decoration: none;
+}
+
+.auth-checkbox-label {
+  gap: 0.55rem;
+  color: #c7c0ae;
+  font-size: 0.9rem;
+}
+
+.auth-checkbox-label input {
+  accent-color: #d4af37;
+}
+
+.auth-password-field {
+  position: relative;
+  display: flex;
+}
+
+.auth-password-field .modern-input {
+  padding-right: 4.5rem !important;
+}
+
+.auth-password-toggle {
+  position: absolute;
+  top: 50%;
+  right: 0.85rem;
+  transform: translateY(-50%);
+  border: 0;
+  color: var(--gold-light, #ead991);
+  background: transparent;
+  cursor: pointer;
+}
+
+.auth-form-footer {
+  margin: 1.35rem 0 0;
+  color: #aaa695;
+  text-align: center;
+}
+
+.auth-terms-label {
+  margin: 0.35rem 0;
+}
+
+.auth-success-message,
+.case-history-error {
+  color: #b9e4c9;
+}
+
+.case-history-panel {
+  margin: 2rem 0;
+  padding: 1.5rem;
+  border: 1px solid rgba(212, 175, 55, 0.2);
+  border-radius: 16px;
+  background: rgba(11, 14, 20, 0.72);
+  color: #c7c0ae;
+}
+
+.case-history-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.case-history-heading h2 {
+  margin: 0.25rem 0 0;
+  color: #f2eddc;
+}
+
+.case-history-list {
+  display: grid;
+  gap: 0.65rem;
+}
+
+.case-history-item {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.85rem 1rem;
+  border: 1px solid rgba(212, 175, 55, 0.12);
+  border-radius: 10px;
+  color: #e8e2d1;
+  text-decoration: none;
+}
+
+.case-history-item:hover {
+  border-color: rgba(212, 175, 55, 0.4);
+}
+
+.case-history-item span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.case-history-item time {
+  flex: 0 0 auto;
+  color: #aaa695;
+}
+
+@media (max-width: 520px) {
+  .auth-form-card {
+    padding: 1.5rem;
+  }
+
+  .case-history-heading,
+  .case-history-item {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
 .brand-name {
   white-space: nowrap;
 }
