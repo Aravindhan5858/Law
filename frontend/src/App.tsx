@@ -19,6 +19,8 @@ import ContactMessagesPage from './pages/ContactMessagesPage';
 import AiChatBot from './components/AiChatBot';
 import AccountChoicePage from './pages/AccountChoicePage';
 import AdminLoginPage from './pages/AdminLoginPage';
+import { AuthProvider } from './context/AuthContext';
+import PasswordRecoveryPage from './pages/PasswordRecoveryPage';
 
 export default function App() {
   return (
@@ -37,12 +39,25 @@ export default function App() {
             <Route path="/login" element={<LoginPage />} />
             <Route path="/signup" element={<SignUpPage />} />
             <Route path="/admin-login" element={<AdminLoginPage />} />
+            <Route path="/forgot-password" element={<PasswordRecoveryPage />} />
+            <Route path="/reset-password" element={<PasswordRecoveryPage reset />} />
             
             {/* Protected routes */}
             <Route
               path="/home"
               element={
                 <ProtectedRoute>
+                  <>
+                    <Header />
+                    <Home />
+                  </>
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/user/dashboard"
+              element={
+                <ProtectedRoute role="user">
                   <>
                     <Header />
                     <Home />
@@ -130,17 +145,32 @@ export default function App() {
             <Route
               path="/admin/contact-messages"
               element={
-                <>
-                  <Header />
-                  <ContactMessagesPage />
-                </>
+                <ProtectedRoute role="admin">
+                  <>
+                    <Header />
+                    <ContactMessagesPage />
+                  </>
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/admin/dashboard"
+              element={
+                <ProtectedRoute role="admin">
+                  <>
+                    <Header />
+                    <ContactMessagesPage />
+                  </>
+                </ProtectedRoute>
               }
             />
             
             {/* Catch all - redirect to landing */}
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
-          <AiChatBot />
+          <AuthProvider>
+            <AiChatBot />
+          </AuthProvider>
         </BrowserRouter>
       </ThemeProvider>
     </LoaderProvider>
