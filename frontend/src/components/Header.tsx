@@ -1,15 +1,27 @@
 import React, { useState } from 'react';
-import { Link, useLocation } from 'react-router-dom';
-import { SignedIn, SignedOut, UserButton } from '@clerk/clerk-react';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useTheme } from '../context/ThemeContext';
+import { useAuth } from '../context/AuthContext';
 import NotificationBell from './NotificationBell';
 
 export default function Header() {
   const { theme, toggleTheme } = useTheme();
+  const { user, logout } = useAuth();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [logoutError, setLogoutError] = useState('');
   const location = useLocation();
+  const navigate = useNavigate();
 
   const isActive = (path: string) => location.pathname === path;
+  async function handleLogout() {
+    setLogoutError('');
+    try {
+      await logout();
+      navigate('/login', { replace: true });
+    } catch {
+      setLogoutError('Unable to sign out. Please try again.');
+    }
+  }
 
   const navLinks = [
     { path: '/home', label: 'Home', icon: (
@@ -105,9 +117,8 @@ export default function Header() {
               </svg>
             )}
           </button>
-          <NotificationBell />
-          
-          <SignedOut>
+          {user?.role === 'admin' && <NotificationBell />}
+          {!user ? (
             <div className="top-login-actions">
               <Link to="/login" className="top-login-btn user-login-btn">
                 <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
@@ -124,17 +135,19 @@ export default function Header() {
                 <span>Admin Login</span>
               </Link>
             </div>
-          </SignedOut>
-          <SignedIn>
+          ) : (
             <div className="top-login-actions signed-in-actions">
-              <Link to="/admin-login" className="top-login-btn admin-login-btn">
-                <span>Admin</span>
-              </Link>
-              <div className="user-button-wrapper">
-                <UserButton />
-              </div>
+              {user.role === 'admin' && <Link to="/admin/dashboard" className="top-login-btn admin-login-btn"><span>Admin Dashboard</span></Link>}
+              <span className="auth-header-name">{user.fullName}</span>
+              <button type="button" className="top-login-btn" onClick={() => void handleLogout()}>Log out</button>
+              {logoutError && <span className="admin-login-error" role="alert">{logoutError}</span>}
+              {user.role === 'user' && (
+                <Link to="/user/dashboard" className="top-login-btn user-login-btn">
+                  <span>My Dashboard</span>
+                </Link>
+              )}
             </div>
-          </SignedIn>
+          )}
 
           {/* Mobile Menu Toggle */}
           <button 

@@ -32,7 +32,8 @@ export default function App() {
             v7_relativeSplatPath: true,
           }}
         >
-          <Routes>
+          <AuthProvider>
+            <Routes>
             {/* Public routes */}
             <Route path="/" element={<LandingPage />} />
             <Route path="/auth" element={<AccountChoicePage />} />
@@ -167,8 +168,7 @@ export default function App() {
             
             {/* Catch all - redirect to landing */}
             <Route path="*" element={<Navigate to="/" replace />} />
-          </Routes>
-          <AuthProvider>
+            </Routes>
             <AiChatBot />
           </AuthProvider>
         </BrowserRouter>
