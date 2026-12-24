@@ -26,8 +26,11 @@ model Example {
 
 model Submission {
   id         Int      @id @default(autoincrement())
+  userId     String?
   inputText  String
   resultJson String
   confidence Float
   createdAt  DateTime @default(now())
+
+  @@index([userId])
 }

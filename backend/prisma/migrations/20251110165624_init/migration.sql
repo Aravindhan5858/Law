@@ -24,3 +24,4 @@ CREATE TABLE "Submission" (
     "confidence" REAL NOT NULL,
     "createdAt" DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
+
