@@ -8,6 +8,7 @@ import AuthSession from '../models/AuthSession';
 import PasswordReset from '../models/PasswordReset';
 import User from '../models/User';
 import { sendPasswordReset } from '../services/emailService';
+import { isStrongPassword } from '../utils/password';
 import {
   AuthenticatedRequest,
   authenticateToken,
@@ -35,7 +36,7 @@ function cookieOptions(maxAge?: number) {
     httpOnly: true,
     secure: production,
     sameSite: production ? 'none' as const : 'lax' as const,
-    path: '/api/auth',
+    path: '/api',
     ...(maxAge === undefined ? {} : { maxAge }),
   };
 }
@@ -48,16 +49,6 @@ function validEmail(value: unknown): value is string {
   return typeof value === 'string'
     && value.length <= 254
     && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.trim());
-}
-
-export function isStrongPassword(value: unknown): value is string {
-  return typeof value === 'string'
-    && value.length >= 10
-    && value.length <= 128
-    && /[a-z]/.test(value)
-    && /[A-Z]/.test(value)
-    && /\d/.test(value)
-    && /[^A-Za-z0-9]/.test(value);
 }
 
 function publicUser(user: { _id: mongoose.Types.ObjectId; fullName: string; email: string; phone: string; role: string }) {
@@ -73,7 +64,7 @@ async function createSession(user: InstanceType<typeof User>, rememberMe: boolea
     issuer: 'legal-case-advisor',
     audience: 'legal-case-advisor-web',
   });
-  res.cookie(SESSION_COOKIE, token, cookieOptions(expiresAt.getTime() - Date.now()));
+  res.cookie(SESSION_COOKIE, token, cookieOptions(rememberMe ? expiresAt.getTime() - Date.now() : undefined));
 }
 
 function databaseReady(res: Response) {

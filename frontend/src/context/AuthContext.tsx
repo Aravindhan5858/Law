@@ -1,68 +1,74 @@
-import React, { createContext, useContext, useState, useEffect } from 'react';
+import React, { createContext, useContext, useEffect, useState } from 'react';
+import axios from 'axios';
+import { API_BASE_URL } from '../config/api';
 
-interface User {
+export interface User {
   id: string;
   email: string;
-  name: string;
+  fullName: string;
+  phone: string;
+  role: 'user' | 'admin';
 }
 
 interface AuthContextType {
   user: User | null;
   isAuthenticated: boolean;
-  login: (user: User) => void;
-  logout: () => void;
   isLoading: boolean;
+  login: (email: string, password: string, role: User['role'], rememberMe: boolean) => Promise<User>;
+  logout: () => Promise<void>;
 }
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
-export const useAuth = () => {
+export function useAuth() {
   const context = useContext(AuthContext);
-  if (!context) {
-    throw new Error('useAuth must be used within an AuthProvider');
-  }
+  if (!context) throw new Error('useAuth must be used within an AuthProvider');
   return context;
-};
-
-interface AuthProviderProps {
-  children: React.ReactNode;
 }
 
-export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
+export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
-    // Check for stored user on mount
-    const storedUser = localStorage.getItem('user');
-    if (storedUser) {
-      try {
-        setUser(JSON.parse(storedUser));
-      } catch (error) {
-        console.error('Failed to parse stored user:', error);
-        localStorage.removeItem('user');
-      }
-    }
-    setIsLoading(false);
+    let active = true;
+    axios.get(`${API_BASE_URL}/auth/me`, { withCredentials: true })
+      .then(response => {
+        if (active) setUser(response.data.user as User);
+      })
+      .catch(error => {
+        if (active && !axios.isAxiosError(error)) console.error('[Auth] Unable to restore session', error);
+      })
+      .finally(() => {
+        if (active) setIsLoading(false);
+      });
+    return () => { active = false; };
   }, []);
 
-  const login = (user: User) => {
-    setUser(user);
-    localStorage.setItem('user', JSON.stringify(user));
-  };
+  async function login(email: string, password: string, role: User['role'], rememberMe: boolean) {
+    const path = role === 'admin' ? 'admin/login' : 'user/login';
+    const response = await axios.post(
+      `${API_BASE_URL}/auth/${path}`,
+      { email, password, rememberMe },
+      { withCredentials: true, headers: { 'X-Requested-With': 'XMLHttpRequest' } },
+    );
+    const nextUser = response.data.user as User;
+    setUser(nextUser);
+    return nextUser;
+  }
 
-  const logout = () => {
+  async function logout() {
+    await axios.post(
+      `${API_BASE_URL}/auth/logout`,
+      {},
+      { withCredentials: true, headers: { 'X-Requested-With': 'XMLHttpRequest' } },
+    );
     setUser(null);
-    localStorage.removeItem('user');
-  };
+  }
 
-  const value = {
-    user,
-    isAuthenticated: !!user,
-    login,
-    logout,
-    isLoading,
-  };
-
-  return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
-};
+  return (
+    <AuthContext.Provider value={{ user, isAuthenticated: Boolean(user), isLoading, login, logout }}>
+      {children}
+    </AuthContext.Provider>
+  );
+}

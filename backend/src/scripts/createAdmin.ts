@@ -2,7 +2,7 @@ import 'dotenv/config';
 import bcrypt from 'bcryptjs';
 import mongoose from 'mongoose';
 import User from '../models/User';
-import { isStrongPassword } from '../routes/auth';
+import { isStrongPassword } from '../utils/password';
 
 async function createAdmin() {
   const { MONGODB_URI, ADMIN_SETUP_EMAIL, ADMIN_SETUP_PASSWORD, ADMIN_SETUP_FULL_NAME, ADMIN_SETUP_PHONE } = process.env;
