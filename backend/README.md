@@ -44,3 +44,19 @@ served from a different origin.
 
 Notes:
 - Add your OpenAI API key to `.env` as `OPENAI_API_KEY` and implement `llmService.ts` to enable LLM fallback.
+# Authentication setup
+
+Configure `MONGODB_URI`, `AUTH_JWT_SECRET` (at least 32 random characters),
+`FRONTEND_ORIGIN`, and SMTP credentials in the backend environment. In
+production, set `FRONTEND_ORIGIN` to the exact frontend origin; use a
+comma-separated list only when multiple trusted origins are required.
+
+Apply the SQLite complaint ownership migration with `npm run prisma:deploy`.
+Provision an administrator only from a trusted environment by setting
+`ADMIN_SETUP_EMAIL`, `ADMIN_SETUP_FULL_NAME`, `ADMIN_SETUP_PHONE`, and a strong
+`ADMIN_SETUP_PASSWORD`, then running `npm run create-admin`. Clear the setup
+password from the environment after provisioning. There is no public admin
+registration endpoint.
+
+User sessions use an HttpOnly cookie backed by MongoDB session records.
+Password reset email delivery requires the configured SMTP settings.
