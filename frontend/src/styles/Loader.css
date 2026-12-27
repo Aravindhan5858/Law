@@ -15,6 +15,58 @@
   overflow: hidden;
 }
 
+.loader-brand {
+  position: absolute;
+  top: 2rem;
+  left: 2.25rem;
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  color: #f6f1df;
+  font-size: 1.05rem;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  z-index: 3;
+}
+
+.loader-brand-mark {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border: 1px solid rgba(224, 190, 111, 0.55);
+  border-radius: 50%;
+  color: #ead991;
+  font-family: Georgia, "Times New Roman", serif;
+  background: rgba(224, 190, 111, 0.07);
+}
+
+.loader-copy {
+  position: relative;
+  margin-top: 0.25rem;
+  text-align: center;
+  z-index: 3;
+}
+
+.loader-copy > span {
+  display: block;
+  margin-bottom: 0.65rem;
+  color: #bba968;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+}
+
+.loader-copy h1 {
+  margin: 0;
+  color: #f5f1e6;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+}
+
 .loader-container::before,
 .loader-container::after {
   content: '';
