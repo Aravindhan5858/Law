@@ -94,6 +94,11 @@ const Loader: React.FC<LoaderProps> = ({
 
   return (
     <div className="loader-container">
+      <div className="loader-brand" aria-label="NyayaDesk">
+        <span className="loader-brand-mark">N</span>
+        <span>NyayaDesk</span>
+      </div>
+
       <motion.div
         className="loader-logo-wrapper"
         initial={{ opacity: 0, scale: 0.8 }}
@@ -105,6 +110,16 @@ const Loader: React.FC<LoaderProps> = ({
           alt="NyayaDesk"
           className="loader-logo"
         />
+      </motion.div>
+
+      <motion.div
+        className="loader-copy"
+        initial={{ opacity: 0, y: 14 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.35, duration: 0.6 }}
+      >
+        <span>LEGAL CLARITY, MADE ACTIONABLE</span>
+        <h1>Understand your case.<br />Know your next step.</h1>
       </motion.div>
 
       {showButton && (
