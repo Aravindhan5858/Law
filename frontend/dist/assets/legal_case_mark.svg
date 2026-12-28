@@ -1,13 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" role="img" aria-labelledby="title desc">
   <title id="title">NyayaDesk logo</title>
-  <desc id="desc">Balanced scales inside an indigo speech bubble with a teal accent</desc>
+  <desc id="desc">A teal legal balance inside an indigo speech bubble</desc>
   <defs>
-    <linearGradient id="bubble" x1="12" y1="10" x2="84" y2="86" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#6578ff"/>
-      <stop offset="1" stop-color="#28d2bf"/>
+    <linearGradient id="bubble" x1="14" y1="10" x2="82" y2="86" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#5267e8"/>
+      <stop offset="1" stop-color="#27c7b5"/>
     </linearGradient>
   </defs>
-  <path d="M48 8C25.9 8 8 24.8 8 45c0 12.1 6.3 22.7 16.2 29.1L22 86l15.5-7.1c3.3.8 6.8 1.2 10.5 1.2 22.1 0 40-16.8 40-37.6S70.1 8 48 8Z" fill="#101936" stroke="url(#bubble)" stroke-width="4" stroke-linejoin="round"/>
-  <path d="M48 34v32M27 40h42M34 40l-8 14m36-14 8 14M18 54h16c0 8-3.6 12-8 12s-8-4-8-12Zm44 0h16c0 8-3.6 12-8 12s-8-4-8-12ZM38 69h20M33 75h30" fill="none" stroke="#eef1ff" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5"/>
-  <circle cx="48" cy="30" r="4.5" fill="#28d2bf"/>
+  <path d="M48 7c22.6 0 41 16.8 41 37.5 0 12.2-6.7 23-17.2 29.9L75 88l-17-8.1c-3.2.7-6.5 1.1-10 1.1-22.6 0-41-16.8-41-37.5S25.4 7 48 7Z" fill="#101936" stroke="url(#bubble)" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M48 25v38M27 33h42M35 33l-9 16a10 10 0 0 0 18 0l-9-16Zm26 0-9 16a10 10 0 0 0 18 0l-9-16ZM35 67h26" fill="none" stroke="#dce4ff" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5"/>
+  <circle cx="48" cy="33" r="4" fill="#27c7b5"/>
 </svg>

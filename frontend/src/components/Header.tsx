@@ -68,8 +68,8 @@ export default function Header() {
               className="brand-logo"
               style={{ 
                 filter: theme === 'dark' 
-                ? 'drop-shadow(0 2px 8px rgba(40, 210, 191, 0.35))'
-                : 'drop-shadow(0 2px 8px rgba(82, 103, 232, 0.25)) brightness(0.95)'
+                ? 'drop-shadow(0 2px 8px rgba(220, 38, 38, 0.45))'
+                : 'drop-shadow(0 2px 8px rgba(37, 99, 235, 0.3)) brightness(0.95)'
               }} 
             />
             <span className="brand-name">Nyaya<span>Desk</span></span>
