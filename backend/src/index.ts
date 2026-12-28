@@ -3,10 +3,12 @@ import app from './app';
 import mongoose from 'mongoose';
 import { createServer } from 'http';
 import { initializeRealtime } from './services/realtimeService';
+import { getAuthSecret } from './middleware/authMiddleware';
 
 const port = process.env.PORT || 4000;
 
 async function start() {
+  getAuthSecret();
   if (process.env.MONGODB_URI) {
     await mongoose.connect(process.env.MONGODB_URI);
     console.log('Connected to MongoDB');
