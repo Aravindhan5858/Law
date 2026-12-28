@@ -1,5 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="NyayaDesk">
-  <path d="M50 7c23 0 42 17 42 38 0 12-7 23-18 30l3 13-18-9c-3 .7-6 .9-9 .9-23 0-42-17-42-38S27 7 50 7Z" fill="#101936" stroke="#5267e8" stroke-width="4"/>
-  <path d="M50 27v39M29 36h42M37 36l-9 15a10 10 0 0 0 18 0l-9-15Zm26 0-9 15a10 10 0 0 0 18 0l-9-15ZM37 69h26" fill="none" stroke="#dce4ff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-  <circle cx="50" cy="36" r="4" fill="#27c7b5"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" role="img" aria-labelledby="title desc">
+  <title id="title">NyayaDesk logo</title>
+  <desc id="desc">Balanced scales inside an indigo speech bubble with a teal accent</desc>
+  <defs>
+    <linearGradient id="bubble" x1="12" y1="10" x2="84" y2="86" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#6578ff"/>
+      <stop offset="1" stop-color="#28d2bf"/>
+    </linearGradient>
+  </defs>
+  <path d="M48 8C25.9 8 8 24.8 8 45c0 12.1 6.3 22.7 16.2 29.1L22 86l15.5-7.1c3.3.8 6.8 1.2 10.5 1.2 22.1 0 40-16.8 40-37.6S70.1 8 48 8Z" fill="#101936" stroke="url(#bubble)" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M48 34v32M27 40h42M34 40l-8 14m36-14 8 14M18 54h16c0 8-3.6 12-8 12s-8-4-8-12Zm44 0h16c0 8-3.6 12-8 12s-8-4-8-12ZM38 69h20M33 75h30" fill="none" stroke="#eef1ff" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5"/>
+  <circle cx="48" cy="30" r="4.5" fill="#28d2bf"/>
 </svg>
